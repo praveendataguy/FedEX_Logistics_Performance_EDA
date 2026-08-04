@@ -128,6 +128,54 @@ fedex_df["freight_per_kg"] = fedex_df["freight_cost_(usd)"] / fedex_df["weight_(
 print("Total Freight Cost:", fedex_df["freight_cost_(usd)"].sum())
 print("Average Freight per KG:", fedex_df["freight_per_kg"].mean())
 
+# Data Visualization, Storytelling & Experimenting with charts : Understand the relationships between variables
+
+# Chart - 1 Lead Time Distribution
+plt.figure(figsize=(12,5))
+sns.histplot(fedex_df["lead_time"].dropna(), bins=40, kde=True)
+plt.title("Lead Time Distribution")
+plt.xlabel("Days")
+plt.ylabel("Count")
+plt.show()
+
+# Chart - 2 Freight Cost Distribution
+sns.histplot(fedex_df["freight_cost_(usd)"].dropna(), bins=40, kde=True)
+plt.title("Freight Cost Distribution")
+plt.show()
+
+# Chart - 3 Freight Cost by Country (Top 10)
+if "country" in fedex_df.columns:
+    top10 = fedex_df.groupby("country")["freight_cost_(usd)"].sum().sort_values(ascending=False).head(10)
+
+    top10.plot(kind="bar")
+    plt.title("Top 10 Countries by Freight Cost")
+    plt.ylabel("Freight Cost (USD)")
+    plt.show()
+
+# Chart - 4 Lead Time By Shipment Mode
+if "shipment_mode" in fedex_df.columns:
+    sns.boxplot(x="shipment_mode", y="lead_time", data=fedex_df)
+    plt.title("Lead Time by Shipment Mode")
+    plt.xticks(rotation=45)
+    plt.show()
+
+# Chart - 5 Monthly On-Time Delivery Trend
+fedex_df["month"] = fedex_df["delivered_to_client_date"].dt.to_period("M")
+
+monthly_ontime = fedex_df.groupby("month")["on_time"].mean()
+
+monthly_ontime.plot(kind="line", marker="o")
+plt.title("Monthly On-Time Delivery Trend")
+plt.ylabel("On-Time Rate")
+plt.show()
+
+# Chart - 6 Correlation Heatmap
+num_df = fedex_df[["lead_time","line_item_value","freight_cost_(usd)","weight_(kilograms)","freight_per_kg"]]
+
+plt.figure(figsize=(8,5))
+sns.heatmap(num_df.corr(), annot=True, cmap="coolwarm")
+plt.title("Feature Correlation Heatmap")
+plt.show()
 
 
 
