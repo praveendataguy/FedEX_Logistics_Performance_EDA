@@ -29,3 +29,15 @@ This script executes the initial dataset loading and diagnostic exploratory chec
    * Computes column-wise missing value percentages and renders a sorted bar plot visualization using `matplotlib`.
 5. **Statistical Baseline:** Outputs descriptive statistical summaries (`.describe(include='all')`) across numeric and categorical variables.
 
+#### Data Cleaning & Wrangling
+* **Column Standardization:** Converts all column headers to `snake_case` (lowercase with spaces replaced by underscores).
+* **Datetime Conversion:** Parses all date attributes (`po_sent_to_vendor_date`, `delivered_to_client_date`, etc.) using flexible mixed-format conversion.
+* **Numeric Cleaning:** Extracts clean numeric floats from string fields containing special characters (`$`, commas, non-digit artifacts) for fields like `weight_(kilograms)` and `freight_cost_(usd)`.
+* **Missing Value Imputation:** Imputes missing weight and freight cost entries using median values to preserve distribution integrity.
+
+#### Feature Engineering & KPIs
+* **`lead_time`:** Calculates order duration in days between purchase order dispatch and client receipt.
+* **`on_time`:** Generates a binary flag (`1` / `0`) by comparing actual delivery dates against scheduled delivery targets.
+* **`freight_per_kg`:** Derives unit freight cost ($/kg) by dividing total freight cost by shipment weight.
+* **KPI Metrics Generated:** Computes overall shipment volume, average lead time, on-time delivery rate, total freight expenditure, and average freight cost per kilogram.
+
