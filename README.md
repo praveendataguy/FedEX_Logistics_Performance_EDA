@@ -48,8 +48,17 @@ This script executes the initial dataset loading and diagnostic exploratory chec
 * **Temporal Performance:** Resamples data monthly to trace historical on-time delivery rate trends over time.
 * **Feature Correlation:** Generates a correlation heatmap across key numerical variables (`lead_time`, `line_item_value`, `freight_cost_(usd)`, `weight_(kilograms)`, `freight_per_kg`) to isolate linear dependencies.
 
----
+Solution to Business Objective
 
+What do you suggest the client to achieve Business Objective ?
+
+Explain Briefly.
+
+To achieve the business objective of improving logistics performance, the client should focus on optimizing shipment routes, prioritizing faster and more reliable transportation modes, and strengthening relationships with high-performing vendors. Continuous monitoring of key KPIs—such as lead time, on-time delivery rate, freight cost per kilogram, and shipment mode efficiency—will help identify operational gaps early. The client should also analyze freight cost drivers to reduce unnecessary spending and improve cost efficiency across regions. Implementing data-driven decision-making, improving shipment scheduling accuracy, and streamlining vendor coordination can further enhance end-to-end delivery performance. Overall, using insights from this analysis will enable FedEx to deliver shipments faster, more reliably, and at optimized costs.
+
+Conclusion:
+
+This analysis provides a comprehensive view of FedEx’s logistics performance by examining key metrics such as lead time, freight cost, shipment mode efficiency, and on-time delivery trends. The findings highlight areas of operational strength as well as opportunities for improvement, particularly in optimizing transportation modes and reducing cost variability across regions. By understanding the factors that influence delivery delays and logistics expenses, FedEx can take targeted actions to enhance service reliability. The insights also show that improved shipment planning, vendor coordination, and cost monitoring can directly contribute to better performance outcomes. Overall, the project equips FedEx with actionable, data-driven recommendations to streamline its logistics network, reduce inefficiencies, and deliver a superior customer experience.
 ## 🚀 How to Run
 
 1. **Environment Setup:**
